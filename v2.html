@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>YouTube Player Thunkable</title>
+<style>
+  body{margin:0;background:#000;}
+  #ytplayer{width:1px;height:1px;position:absolute;top:-9999px;left:-9999px;}
+</style>
+</head>
+<body>
+  <div id="ytplayer"></div>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    var player;
+    var videoId = '';
+
+    function loadVideo(id){
+      videoId = id;
+      if(player && typeof player.destroy === 'function'){ player.destroy(); }
+      player = new YT.Player('ytplayer', {
+        videoId: id,
+        playerVars:{'controls':0,'rel':0,'modestbranding':1,'playsinline':1},
+        events:{'onReady':()=>{}}
+      });
+    }
+
+    function playPause(){ 
+      if(player.getPlayerState()===YT.PlayerState.PLAYING) player.pauseVideo(); 
+      else player.playVideo(); 
+    }
+
+    function seekBy(sec){ 
+      player.seekTo(player.getCurrentTime() + sec, true); 
+    }
+
+    function setSpeed(spd){ 
+      player.setPlaybackRate(spd); 
+    }
+
+    function seekTo(sec){ 
+      player.seekTo(sec, true); 
+    }
+
+    function getCurrentTime(){ return player.getCurrentTime(); }
+    function getDuration(){ return player.getDuration(); }
+  </script>
+</body>
+</html>
